@@ -53,6 +53,10 @@ Current inference model:
 
 sentence-transformers/all-MiniLM-L6-v2
 
+## Inference input limits
+
+The Python semantic-inference worker accepts resume text up to 50,000 characters and job descriptions up to 20,000 characters. Oversized fields are rejected before model inference; the API can still return keyword-based ATS results with semantic analysis marked unavailable for that request.
+
 Role prediction and skill extraction also use deterministic rules/role profiles to complement the embedding score.
 
 ## Run locally
