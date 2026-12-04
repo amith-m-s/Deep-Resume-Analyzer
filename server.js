@@ -105,7 +105,7 @@ const SEMANTIC_FALLBACK = {
   topMatchedLines: [],
   model: "sentence-transformers/paraphrase-MiniLM-L3-v2",
   available: false,
-  warning: "Semantic engine unavailable in this deployment. Keyword and ATS scoring still work."
+  warning: "Semantic analysis could not be completed for this request. Keyword and ATS scoring still work."
 };
 
 function normalizeText(text) {
