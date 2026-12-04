@@ -1,5 +1,8 @@
 import json
 
+MAX_RESUME_TEXT_CHARS = 50_000
+MAX_JOB_DESCRIPTION_CHARS = 20_000
+
 
 def process_message(raw, analyze):
     """Validate one newline-delimited worker request and return its response."""
@@ -26,6 +29,23 @@ def process_message(raw, analyze):
             "id": request_id,
             "ok": False,
             "error": "resume_text and job_description must be strings",
+        }
+
+    if len(resume_text) > MAX_RESUME_TEXT_CHARS:
+        return {
+            "id": request_id,
+            "ok": False,
+            "error": f"resume_text exceeds the {MAX_RESUME_TEXT_CHARS} character limit",
+        }
+
+    if len(job_description) > MAX_JOB_DESCRIPTION_CHARS:
+        return {
+            "id": request_id,
+            "ok": False,
+            "error": (
+                "job_description exceeds the "
+                f"{MAX_JOB_DESCRIPTION_CHARS} character limit"
+            ),
         }
 
     try:
