@@ -1,7 +1,14 @@
 import json
+import re
 
 MAX_RESUME_TEXT_CHARS = 50_000
 MAX_JOB_DESCRIPTION_CHARS = 20_000
+
+
+def contains_keyword(text, keyword):
+    """Match a keyword as a standalone term, not inside a longer word."""
+    pattern = rf"(?<![a-z0-9]){re.escape(keyword)}(?![a-z0-9])"
+    return re.search(pattern, text, re.IGNORECASE) is not None
 
 
 def process_message(raw, analyze):

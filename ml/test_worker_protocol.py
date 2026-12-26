@@ -4,6 +4,7 @@ import unittest
 from worker_protocol import (
     MAX_JOB_DESCRIPTION_CHARS,
     MAX_RESUME_TEXT_CHARS,
+    contains_keyword,
     process_message,
 )
 
@@ -185,6 +186,21 @@ class WorkerProtocolTests(unittest.TestCase):
             calls, [(MAX_RESUME_TEXT_CHARS, MAX_JOB_DESCRIPTION_CHARS)]
         )
         self.assertTrue(response["ok"])
+
+
+    def test_keyword_matching_uses_case_insensitive_word_boundaries(self):
+        self.assertTrue(contains_keyword("Experienced JAVA developer", "java"))
+        self.assertFalse(contains_keyword("JavaScript engineer", "java"))
+        self.assertFalse(contains_keyword("HTML and CSS", "ml"))
+
+    def test_keyword_matching_preserves_punctuated_technology_names(self):
+        for keyword in ("C#", "C++", "Node.js"):
+            with self.subTest(keyword=keyword):
+                self.assertTrue(contains_keyword(f"Built with {keyword}.", keyword))
+
+    def test_keyword_matching_respects_phrase_boundaries(self):
+        self.assertTrue(contains_keyword("Data Science Intern", "data science"))
+        self.assertFalse(contains_keyword("Metadata Science", "data science"))
 
 
 if __name__ == "__main__":

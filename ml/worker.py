@@ -5,7 +5,7 @@ import re
 import warnings
 import numpy as np
 
-from worker_protocol import process_message
+from worker_protocol import contains_keyword, process_message
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CACHE_DIR = os.path.join(BASE_DIR, "model_cache")
@@ -153,7 +153,7 @@ def semantic_role_prediction(text):
         for kw in meta["keywords"]:
             kw_l = kw.lower()
             for line, sec in weighted_lines:
-                if kw_l in line.lower():
+                if contains_keyword(line, kw_l):
                     keyword_points += section_weight(sec)
 
         # Stronger sections influence the score more; certifications/interests are weak.
